@@ -15,7 +15,7 @@ import { NavComponent } from './components/nav/nav.component';
     </div>
     <div class="disc">
       Kundali Milan is computed using the traditional Vedic Ashta Koota Gun Milan system.<br>
-      Moon longitude via Jean Meeus <em>Astronomical Algorithms</em> Ch.47 · Lahiri Ayanamsha correction applied.<br>
+      Planet positions by Astronomy Engine · Lahiri Ayanamsha · Places from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0).<br>
       Consult a qualified Jyotishi for complete chart analysis and life decisions.
     </div>
   `

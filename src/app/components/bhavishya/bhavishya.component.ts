@@ -3,8 +3,9 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { AstrologyService } from '../../services/astrology.service';
 import { BhavishyaResult, LifeArea, GuidanceItem } from '../../models/models';
+import type { Place } from '../../data/places';
 import { TimePickerComponent } from '../shared/time-picker.component';
-import { TzSelectComponent } from '../shared/tz-select.component';
+import { CityInputComponent } from '../shared/city-input.component';
 import { SafeHtmlPipe } from '../shared/safe-html.pipe';
 import { SupportPopupComponent } from '../shared/support/support-popup.component'; // ← ADD THIS
 
@@ -13,7 +14,7 @@ import { SupportPopupComponent } from '../shared/support/support-popup.component
   standalone: true,
   imports: [
     CommonModule, ReactiveFormsModule,
-    TimePickerComponent, TzSelectComponent,
+    TimePickerComponent, CityInputComponent,
     SafeHtmlPipe,
     SupportPopupComponent,              // ← ADD THIS
   ],
@@ -33,8 +34,7 @@ export class BhavishyaComponent {
     gender: ['male'],
     dob:    ['', Validators.required],
     tob:    ['12:00', Validators.required],
-    tz:     ['5.5',   Validators.required],
-    city:   ['', Validators.required]
+    city:   [null as Place | null]
   });
 
   constructor(private fb: FormBuilder, private svc: AstrologyService) {}
@@ -56,7 +56,7 @@ export class BhavishyaComponent {
         }, 80);
       },
       error: err => {
-        this.error.set(err.error?.error || 'Calculation failed. Please try again.');
+        this.error.set(err instanceof Error && err.name === 'InputError' ? err.message : 'Calculation failed. Please try again.');
         this.loading.set(false);
       }
     });
@@ -173,7 +173,7 @@ export class BhavishyaComponent {
 
   shareWA(r: BhavishyaResult) {
     const cur = r.dashaProgress;
-    const msg = `🔮 *Bhavishya — Vedic Astrology Report*\n*${r.name}*\n\n🌙 Moon Sign: ${r.moonRashiShort}\n⭐ Nakshatra: ${r.nakshatra}\n\n*Current Dasha: ${cur?.mahaLabel || r.maha} Mahadasha*\n${cur ? `${cur.mahaStart} → ${cur.mahaEnd} (${cur.mahaYrs} yrs)` : ''}\n\n_Computed using Vedic Ashta Koota & Vimshottari Dasha · Jean Meeus Algorithm_`;
+    const msg = `🔮 *Bhavishya — Vedic Astrology Report*\n*${r.name}*\n\n🌙 Moon Sign: ${r.moonRashiShort}\n⭐ Nakshatra: ${r.nakshatra}\n\n*Current Dasha: ${cur?.mahaLabel || r.maha} Mahadasha*\n${cur ? `${cur.mahaStart} → ${cur.mahaEnd} (${cur.mahaYrs} yrs)` : ''}\n\n_Computed using Vedic Ashta Koota & Vimshottari Dasha · Lahiri Ayanamsha_`;
     window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
   }
 }

@@ -25,14 +25,12 @@
       <div class="fg"><label>Time of Birth</label>
         <app-time-picker formControlName="tob"></app-time-picker></div>
       <div class="fg"><label>City of Birth</label>
-        <input type="text" formControlName="city" placeholder="e.g. Mumbai"></div>
-      <div class="fg"><label>Country / Timezone</label>
-        <app-tz-select formControlName="tz"></app-tz-select></div>
+        <app-city-input formControlName="city" placeholder="e.g. Mumbai"></app-city-input></div>
     </div>
 
     <div class="err" *ngIf="error()" style="display:block">{{ error() }}</div>
     <button type="submit" class="btn-p" [disabled]="loading()">🔮 Generate Bhavishya</button>
-    <div class="info-note">Planetary positions calculated via <strong>Jean Meeus VSOP87-derived algorithms</strong> with <strong>Lahiri Ayanamsha</strong>. All computation runs on the backend server.</div>
+    <div class="info-note">Pick the birth city from the list; its coordinates and time zone, daylight saving included, are used for the Lagna and the planets (<strong>Lahiri Ayanamsha</strong>). The reading is calculated on your device.</div>
   </form>
 </div>
 

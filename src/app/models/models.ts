@@ -1,3 +1,5 @@
+import type { Place } from '../data/places';
+
 // ─── Shared ───────────────────────────────────────────────────
 export interface Dasha {
   pl: string;
@@ -41,8 +43,7 @@ export interface KundaliMilanInput {
   boyName: string; girlName: string;
   boyDOB: string; girlDOB: string;
   boyTOB: string; girlTOB: string;
-  boyTZ: string;  girlTZ: string;
-  boyCity: string; girlCity: string;
+  boyCity: Place | null; girlCity: Place | null;
   boyBG?: string; girlBG?: string;
 }
 
@@ -108,7 +109,7 @@ export interface BhavishyaResult {
 
 export interface BhavishyaInput {
   name: string; gender: string; dob: string;
-  tob: string; tz: string; city: string;
+  tob: string; city: Place | null;
 }
 
 // ─── Medical ──────────────────────────────────────────────────
