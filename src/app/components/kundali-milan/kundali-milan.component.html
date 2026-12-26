@@ -22,9 +22,7 @@
         <div class="fg"><label>Time of Birth</label>
           <app-time-picker formControlName="boyTOB"></app-time-picker></div>
         <div class="fg"><label>City of Birth</label>
-          <input type="text" formControlName="boyCity" placeholder="e.g. Pune"></div>
-        <div class="fg"><label>Country / Timezone</label>
-          <app-tz-select formControlName="boyTZ"></app-tz-select></div>
+          <app-city-input formControlName="boyCity" placeholder="e.g. Pune"></app-city-input></div>
         <div class="fg"><label>Blood Group (optional)</label>
           <select formControlName="boyBG">
             <option value="">Not Known</option>
@@ -43,9 +41,7 @@
         <div class="fg"><label>Time of Birth</label>
           <app-time-picker formControlName="girlTOB"></app-time-picker></div>
         <div class="fg"><label>City of Birth</label>
-          <input type="text" formControlName="girlCity" placeholder="e.g. Delhi"></div>
-        <div class="fg"><label>Country / Timezone</label>
-          <app-tz-select formControlName="girlTZ"></app-tz-select></div>
+          <app-city-input formControlName="girlCity" placeholder="e.g. Delhi"></app-city-input></div>
         <div class="fg"><label>Blood Group (optional)</label>
           <select formControlName="girlBG">
             <option value="">Not Known</option>
@@ -57,7 +53,7 @@
 
     <div class="err" *ngIf="error()" style="display:block">{{ error() }}</div>
     <button type="submit" class="btn-p" [disabled]="loading()">⚡ Calculate Kundali Milan</button>
-    <div class="info-note">Moon longitude computed using <strong>Jean Meeus VSOP87-derived algorithm</strong> with <strong>Lahiri Ayanamsha</strong>. All calculations run on the server.</div>
+    <div class="info-note">Pick the birth city from the list; its coordinates and time zone, daylight saving included, are used for the Lagna and the planets (<strong>Lahiri Ayanamsha</strong>). Scores are calculated on your device.</div>
   </form>
 </div>
 
@@ -107,7 +103,7 @@
         <div class="kr"><span class="kk">Surya (Sun) in</span><span class="kv">{{ person.card.sunR }}</span></div>
         <div class="kr"><span class="kk">Mangal (Mars) in</span><span class="kv">{{ person.card.marR }}</span></div>
         <div class="kr"><span class="kk">Varna</span><span class="kv">{{ person.card.varna }}</span></div>
-        <div class="kr"><span class="kk">Lagna (Ascendant) ↑</span><span class="kv">{{ person.card.lagnaRashi }} <small>approx.</small></span></div>
+        <div class="kr"><span class="kk">Lagna (Ascendant) ↑</span><span class="kv">{{ person.card.lagnaRashi }}</span></div>
         <div class="kr"><span class="kk">Gana</span><span class="kv">{{ person.card.gana }}</span></div>
         <div class="kr"><span class="kk">Nadi</span><span class="kv">{{ person.card.nadi }}</span></div>
         <div class="kr"><span class="kk">Yoni</span><span class="kv">{{ person.card.yoni }} <small>({{ person.card.ygen === 'M' ? 'Male' : 'Female' }})</small></span></div>

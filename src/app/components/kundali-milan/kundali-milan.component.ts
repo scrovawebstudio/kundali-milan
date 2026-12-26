@@ -3,8 +3,9 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { AstrologyService } from '../../services/astrology.service';
 import { KundaliMilanResult } from '../../models/models';
+import type { Place } from '../../data/places';
 import { TimePickerComponent } from '../shared/time-picker.component';
-import { TzSelectComponent } from '../shared/tz-select.component';
+import { CityInputComponent } from '../shared/city-input.component';
 import { SafeHtmlPipe } from '../shared/safe-html.pipe';
 import { MedicalReportComponent } from '../shared/medical-report.component';
 import { SupportPopupComponent } from '../shared/support/support-popup.component'; // ← ADD THIS
@@ -16,7 +17,7 @@ const BG_OPTS = ['A+','A-','B+','B-','AB+','AB-','O+','O-'];
   standalone: true,
   imports: [
     CommonModule, ReactiveFormsModule,
-    TimePickerComponent, TzSelectComponent,
+    TimePickerComponent, CityInputComponent,
     SafeHtmlPipe, MedicalReportComponent,
     SupportPopupComponent,              // ← ADD THIS
   ],
@@ -35,14 +36,12 @@ export class KundaliMilanComponent {
     boyName:  ['', Validators.required],
     boyDOB:   ['', Validators.required],
     boyTOB:   ['12:00', Validators.required],
-    boyTZ:    ['5.5', Validators.required],
-    boyCity:  ['', Validators.required],
+    boyCity:  [null as Place | null],
     boyBG:    [''],
     girlName: ['', Validators.required],
     girlDOB:  ['', Validators.required],
     girlTOB:  ['12:00', Validators.required],
-    girlTZ:   ['5.5', Validators.required],
-    girlCity: ['', Validators.required],
+    girlCity: [null as Place | null],
     girlBG:   ['']
   });
 
@@ -65,7 +64,7 @@ export class KundaliMilanComponent {
         }, 80);
       },
       error: err => {
-        this.error.set(err.error?.error || 'Calculation failed. Please try again.');
+        this.error.set(err instanceof Error && err.name === 'InputError' ? err.message : 'Calculation failed. Please try again.');
         this.loading.set(false);
       }
     });
@@ -119,7 +118,7 @@ export class KundaliMilanComponent {
 
   shareWA(r: KundaliMilanResult) {
     const rows = r.kootaRows.map(k => `  • ${k.name}: ${this.formatScore(k.score)}/${k.max}`).join('\n');
-    const msg  = `🙏 *Kundali Milan Result*\n${r.boyName} ♡ ${r.girlName}\n*Score: ${this.formatScore(r.total)}/36 — ${this.verdictLabel(r.verdict)}*\n\n*Ashta Koota:*\n${rows}\n\n_Vedic Ashta Koota Gun Milan · Jean Meeus Moon Algorithm · Lahiri Ayanamsha_`;
+    const msg  = `🙏 *Kundali Milan Result*\n${r.boyName} ♡ ${r.girlName}\n*Score: ${this.formatScore(r.total)}/36 — ${this.verdictLabel(r.verdict)}*\n\n*Ashta Koota:*\n${rows}\n\n_Vedic Ashta Koota Gun Milan · Lahiri Ayanamsha_`;
     window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
   }
 }
