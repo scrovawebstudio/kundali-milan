@@ -137,7 +137,7 @@ body{background:var(--dark-brown);color:var(--cream);font-family:'Crimson Pro',G
 .disc{text-align:center;font-size:.75rem;color:var(--text-light);padding:1.5rem 1rem;border-top:1px solid var(--border);margin-top:2rem;line-height:1.6;opacity:.7;}
 /* ── NAV TABS ── */
 .app-nav{display:flex;justify-content:center;gap:0;margin:1.5rem auto 0;max-width:600px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(250,243,224,.04);}
-.nav-tab{flex:1;padding:.85rem 1rem;background:transparent;border:none;color:var(--text-light);font-family:'Cinzel Decorative',serif;font-size:.72rem;letter-spacing:.1em;cursor:pointer;transition:all .3s;text-align:center;position:relative;}
+.nav-tab{flex:1;padding:.85rem 1rem;background:transparent;border:none;color:var(--text-light);font-family:'Cinzel Decorative',serif;font-size:.72rem;letter-spacing:.1em;cursor:pointer;transition:all .3s;text-align:center;text-decoration:none;position:relative;}
 .nav-tab:not(:last-child){border-right:1px solid var(--border);}
 .nav-tab:hover{color:var(--gold-light);background:rgba(212,160,23,.07);}
 .nav-tab.active{color:var(--gold-light);background:linear-gradient(180deg,rgba(232,98,26,.18),rgba(212,160,23,.12));font-weight:700;}
@@ -161,7 +161,7 @@ body{background:var(--dark-brown);color:var(--cream);font-family:'Crimson Pro',G
 .bhava-num{font-family:'Cinzel Decorative',serif;font-size:.58rem;color:var(--saffron);letter-spacing:.1em;}
 .bhava-rashi{font-size:.72rem;color:var(--gold-light);font-weight:600;margin:.15rem 0;}
 .bhava-planets{font-size:.68rem;color:var(--text-light);line-height:1.4;}
-.life-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
+.life-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:1rem;}
 .life-card{border-radius:12px;padding:1.1rem;border:1px solid;position:relative;overflow:hidden;}
 .life-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
 .life-card.lc-strong{background:rgba(45,122,79,.1);border-color:rgba(45,122,79,.35);}
@@ -218,7 +218,7 @@ body{background:var(--dark-brown);color:var(--cream);font-family:'Crimson Pro',G
 .dd-badge.ba2{background:rgba(45,122,79,.25);color:#6EE0A0;}
 .dd-badge.bw2{background:rgba(184,134,11,.25);color:var(--gold-light);}
 .dd-text{font-size:.85rem;color:var(--text-light);line-height:1.55;}
-.remedy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;}
+.remedy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:1rem;}
 .rem-card{background:rgba(250,243,224,.05);border:1px solid var(--border);border-radius:10px;padding:1rem;}
 .rem-cat{font-family:'Cinzel Decorative',serif;font-size:.62rem;letter-spacing:.15em;color:var(--saffron);margin-bottom:.5rem;}
 .rem-items{list-style:none;}
@@ -230,6 +230,66 @@ body{background:var(--dark-brown);color:var(--cream);font-family:'Crimson Pro',G
 .zod-item.active-zod{border-color:var(--saffron);background:rgba(232,98,26,.12);}
 .zod-sym{font-size:1.3rem;display:block;}
 .zod-name{font-size:.62rem;color:var(--text-light);}
+
+/* ── BHAVISHYA RESULTS ── */
+/* The usual muted brown is hard to read in long text on this page. */
+#bhav-results{--text-light:#C8B89A;}
+.sfm{display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;}
+@media(max-width:600px){.sfm{grid-template-columns:1fr;}}
+.bhero{text-align:center;padding:.5rem 0 1rem;}
+.bh-name{font-family:'Cinzel Decorative',serif;font-size:1.4rem;color:var(--gold-light);letter-spacing:.06em;overflow-wrap:anywhere;}
+.bh-sub{font-size:1.05rem;margin-top:.3rem;}
+.bh-lagna{font-size:.9rem;color:var(--text-light);margin-top:.2rem;}
+.bh-dasha{display:inline-block;margin-top:.9rem;padding:.5rem 1.2rem;background:rgba(212,160,23,.08);border:1px solid var(--border);border-radius:20px;font-size:.92rem;color:var(--gold-light);}
+.sym{font-size:1.1rem;}
+.zodiac-strip-wrap{margin-top:1rem;overflow-x:auto;}
+.zodiac-strip-wrap svg{min-width:560px;}
+.zodiac-legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.6rem;font-size:.82rem;color:var(--text-light);}
+.zl-item{white-space:nowrap;}
+.dpha-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:1rem;}
+.dpha-box{background:rgba(212,160,23,.07);border:1px solid var(--border);border-radius:10px;padding:1.1rem;}
+.dpha-lbl{font-family:'Cinzel Decorative',serif;font-size:.62rem;letter-spacing:.16em;color:var(--saffron);margin-bottom:.35rem;}
+.dpha-pl{font-size:1.4rem;color:var(--gold-light);font-weight:700;}
+.dpha-pl span{font-size:1.1rem;}
+.dpha-per{font-size:.85rem;color:var(--text-light);margin-top:.2rem;}
+.tl-bar{background:rgba(250,243,224,.05);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:.8rem 0;}
+.dasha-effects{margin-top:.8rem;}
+.tab-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1.2rem;}
+.tab-btn{padding:.55rem 1rem;border:1px solid var(--border);border-radius:999px;background:rgba(250,243,224,.05);color:var(--text-light);font-family:'Crimson Pro',serif;font-size:.95rem;cursor:pointer;transition:all .2s;}
+.tab-btn:hover{border-color:var(--gold);color:var(--gold-light);}
+.tab-btn.active{background:rgba(212,160,23,.18);border-color:var(--gold);color:var(--gold-light);font-weight:700;}
+.tab-btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
+@media(max-width:600px){.tab-nav{display:grid;grid-template-columns:1fr 1fr;}.tab-btn{padding:.6rem .5rem;}}
+.lc-head,.dd-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;}
+.lc-str{font-size:.8rem;font-weight:700;margin-top:.5rem;}
+.lcs{color:#5EE09B;}.lcc{color:var(--gold-light);}.lcw{color:#E08A8A;}
+.drow{display:flex;align-items:center;gap:.8rem;padding:.6rem .7rem;border-bottom:1px solid rgba(212,160,23,.1);font-size:.92rem;}
+.drow:last-child{border-bottom:none;}
+.drow.dcur{background:rgba(212,160,23,.1);border-radius:6px;}
+.dsym{width:22px;text-align:center;color:var(--gold);}
+.dpl{min-width:92px;color:var(--gold-light);font-weight:600;}
+.dper{flex:1;color:var(--text-light);}
+.dyrs{color:var(--text-light);white-space:nowrap;}
+.dcur-tag{padding:.1rem .5rem;border-radius:4px;background:rgba(232,98,26,.25);color:#F5A98A;font-size:.7rem;font-weight:700;letter-spacing:.05em;}
+@media(max-width:480px){.drow{flex-wrap:wrap;gap:.2rem .6rem;}.dper{flex-basis:100%;order:5;padding-left:calc(22px + .6rem);}.dyrs{margin-left:auto;}}
+/* The chart drawings use very faint gold for their labels. */
+.bhava-chart-wrap text[fill^="rgba"],.zodiac-strip-wrap text[fill^="rgba"]{fill:#D9BC62;}
+.bhava-layout{display:grid;grid-template-columns:300px 1fr;gap:1.5rem;align-items:start;}
+@media(max-width:700px){.bhava-layout{grid-template-columns:1fr;}}
+.planet-grid-wrap .planet-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.6rem;margin-top:.6rem;}
+.planet-cell{background:rgba(250,243,224,.05);border:1px solid var(--border);border-radius:8px;padding:.6rem .4rem;text-align:center;}
+.pc-sym{font-size:1.4rem;color:var(--gold);line-height:1.2;}
+.pc-name{font-size:.82rem;color:var(--saffron);}
+.pc-rashi{font-size:.9rem;color:var(--gold-light);font-weight:600;}
+.pc-deg{font-size:.78rem;color:var(--text-light);}
+.dosha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:1rem;}
+.guidance-sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1rem;}
+.guid-sec{background:rgba(250,243,224,.05);border:1px solid var(--border);border-radius:10px;padding:1rem;}
+.guid-head{font-family:'Cinzel Decorative',serif;font-size:.78rem;color:var(--gold-light);margin-bottom:.7rem;}
+.guid-list{list-style:none;}
+.guid-list li{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid rgba(212,160,23,.07);font-size:.9rem;line-height:1.5;}
+.guid-list li:last-child{border-bottom:none;}
+.guid-list .gi{flex-shrink:0;}
 
 /* Blood Group */
 .blood-select{display:flex;gap:.5rem;flex-wrap:wrap;}
@@ -389,7 +449,7 @@ body{background:var(--dark-brown);color:var(--cream);font-family:'Crimson Pro',G
   #rsvg circle[fill="#E8621A"]{fill:#b8860b!important;}
   #rsvg text{fill:#555!important;}
   /* Layout */
-  .btn-p,.btn-s,.actions,#formSection,.overlay,.info-note,.disc,
+  .app-nav,.lang-switcher,.tab-nav,.btn-p,.btn-s,.actions,#formSection,.overlay,.info-note,.disc,
   .hdiv{display:none!important;}
   #results{display:block!important;}
   .kgrid{grid-template-columns:1fr 1fr!important;}
